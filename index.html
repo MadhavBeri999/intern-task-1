@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon-32x32.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>AppDost - Complete IT Solution</title>
+
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Google Fonts: Playfair Display and Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+
+
+
+
+
+    <!-- 5. Tailwind Config (to add custom fonts and colors) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        playfair: ['Playfair Display', 'serif'],
+                        roboto: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-dark-1': '#111826',
+                        'brand-dark-2': '#022859',
+                        'brand-dark-3': '#024873',
+                        'brand-light-1': '#1EB7D9',
+                        'brand-light-2': '#2EDFF2',
+                        'appdost-accent': '#FF9F1C', /* New accent color for the title */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-roboto bg-white text-gray-800">
+    <!-- Video Background -->
+    <div class="video-container">
+        <video autoplay muted loop playsinline preload="auto" poster="preview.jpg" class="video-background"
+            id="bg-video">
+
+            <source src="new bg video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="video-overlay"></div>
+    </div>
+
+
+    <!-- Header / Navbar -->
+    <header id="main-header" class="navbar-transparent fixed top-0 left-0 w-full z-50 text-white p-4">
+        <nav class="container mx-auto max-w-7xl flex justify-between items-center px-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2">
+
+                <!-- Placeholder Logo -->
+                <div class="w-10 h-10 rounded-md   flex items-center justify-center ">
+                    <img src="appdostlogo.png" height="100">
+                </div>
+                <div class="brand">
+                    <span class="text-2xl font-bold font-roboto">AppDost</span>
+                    <p class="text-xs tracking-wider">COMPLETE IT SOLUTION</p>
+                </div>
+
+            </a>
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden lg:flex items-center space-x-6" id="nav-links-container">
+                <!-- Links will be injected here by JavaScript -->
+            </div>
+
+            <!-- Right Side Buttons -->
+            <div class="flex items-center space-x-3">
+                <a href="#" id="get-started-btn"
+                    class="bg-gradient-to-r from-brand-light-1 to-brand-light-2 text-white font-medium py-2 px-5 rounded-full hover:opacity-90 transition-opacity">
+                    Get Started
+                </a>
+                <button id="dark-mode-toggle" class="nav-icon p-2 rounded-full hover:bg-white/20 transition-colors">
+                    <i data-lucide="moon" class="h-5 w-5"></i>
+                </button>
+                <button class="nav-icon p-2 rounded-full hover:bg-white/20 transition-colors">
+                    <i data-lucide="settings" class="h-5 w-5"></i>
+                </button>
+                <button class="lg:hidden p-2 rounded-md hover:bg-white/20" style="color: #1EB7D9;" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white text-brand-dark-1 rounded-lg shadow-xl mt-4 mx-4">
+            <div classs="flex flex-col p-4 space-y-2" id="mobile-links-container">
+                <!-- Mobile links will be injected here -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="relative min-h-screen flex items-center justify-center text-white px-4 pt-24 pb-12">
+        <div class="container mx-auto max-w-7xl text-center">
+
+            <!-- Hero Title -->
+            <h1 id="hero-title" class="font-playfair text-5xl md:text-7xl lg:text-8xl font-extrabold !leading-tight">
+                <!-- Title injected by JS -->
+            </h1>
+
+            <!-- Hero Subtitle -->
+            <p id="hero-subtitle" class="font-roboto text-lg md:text-xl max-w-3xl mx-auto mt-6 text-gray-200">
+                <!-- Subtitle injected by JS -->
+            </p>
+
+            <!-- Feature Snippets -->
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 mt-10">
+                <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-sm p-3 px-4 rounded-full">
+                    <i class="fa-regular fa-clock"></i>
+                    <span class="text-sm">100% Client Satisfaction</span>
+                </div>
+                <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-sm p-3 px-4 rounded-full">
+                    <i class="fa-solid fa-shield" style="color: #63E6BE;"></i>
+                    <span class="text-sm">Secure & Scalable</span>
+                </div>
+                <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-sm p-3 px-4 rounded-full">
+                    <i class="fa-solid fa-headset"></i>
+                    <span class="text-sm">24/7 Support</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+                <a href="#what-we-do"
+                    class="bg-gradient-to-r from-brand-light-1 to-brand-light-2 text-white font-medium py-3 px-8 rounded-full text-lg flex items-center justify-center space-x-2 hover:opacity-90 transition-opacity">
+                    <span>Explore Our Services</span>
+
+                </a>
+                <a href="#"
+                    class="bg-white/20 backdrop-blur-sm border border-white/50 text-white font-medium py-3 px-8 rounded-full text-lg hover:bg-white/30 transition-colors">
+                    Get Free Consultation
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Stats Section -->
+    <section id="stats-section" class="py-20 bg-gray-100 reveal">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+
+                <!-- Stat Card 1: Web Platforms -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl transform transition-transform duration-300 hover:scale-105">
+                    <div
+                        class="flex items-center justify-center w-20 h-20 mx-auto mb-6 bg-brand-light-1/10 rounded-full">
+                        <!-- Icon -->
+                        <i class="fa-solid fa-desktop fa-beat fa-3x"></i>
+                    </div>
+                    <!-- Number -->
+                    <span id="count-web" class="font-playfair text-6xl font-bold text-brand-dark-2">0</span><span
+                        class="font-playfair text-6xl font-bold text-brand-dark-2">+</span>
+                    <!-- Text -->
+                    <p class="font-roboto text-xl text-gray-600 mt-2">Web Platforms</p>
+                </div>
+
+                <!-- Stat Card 2: Mobile Apps -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl transform transition-transform duration-300 hover:scale-105">
+                    <div
+                        class="flex items-center justify-center w-20 h-20 mx-auto mb-6 bg-brand-light-1/10 rounded-full">
+                        <!-- Icon -->
+                        <i class="fa-solid fa-mobile fa-bounce fa-3x"></i>
+                    </div>
+                    <!-- Number -->
+                    <span id="count-mobile" class="font-playfair text-6xl font-bold text-brand-dark-2">0</span><span
+                        class="font-playfair text-6xl font-bold text-brand-dark-2">+</span>
+                    <!-- Text -->
+                    <p class="font-roboto text-xl text-gray-600 mt-2">Mobile Apps</p>
+                </div>
+
+                <!-- Stat Card 3: CRM Suit -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl transform transition-transform duration-300 hover:scale-105">
+                    <div
+                        class="flex items-center justify-center w-20 h-20 mx-auto mb-6 bg-brand-light-1/10 rounded-full">
+                        <!-- Icon -->
+                        <i class="fa-solid fa-briefcase fa-3x"></i>
+                    </div>
+                    <!-- Number -->
+                    <span id="count-crm" class="font-playfair text-6xl font-bold text-brand-dark-2">0</span>
+                    <!-- Text -->
+                    <p class="font-roboto text-xl text-gray-600 mt-2">CRM Suit</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- === About Us Section === -->
+    <section id="about-us" class="bg-white py-20 lg:py-24 reveal">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <!-- Left Content Column -->
+                <div>
+                    <!-- Pre-heading -->
+                    <span class="font-roboto text-brand-light-1 font-semibold tracking-wider uppercase">About Us</span>
+
+                    <!-- Main Heading -->
+                    <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-brand-dark-1 mt-4 !leading-tight">
+                        Your partner for crafted
+                        <span class="text-brand-light-1">digital transformation</span>
+                    </h2>
+
+                    <!-- Body Text -->
+                    <p class="font-roboto text-gray-600 text-lg mt-6 leading-relaxed">
+                        AppDost is an innovation-driven studio translating bold ideas into tangible impact. We blend
+                        strategy, branding, and engineering to help startups and enterprises launch products that
+                        delight customers and scale with confidence.
+                    </p>
+
+                    <!-- Stats Block -->
+                    <div class="mt-10 space-y-8">
+                        <!-- Stat 1 -->
+                        <div class="flex items-start space-x-4">
+                            <span class="font-playfair text-4xl font-bold text-brand-dark-2">8+</span>
+                            <p class="font-roboto text-gray-600 mt-1">
+                                Years collective experience across mobile, web, and cloud
+                            </p>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="flex items-start space-x-4">
+                            <span class="font-playfair text-4xl font-bold text-brand-dark-2">40+</span>
+                            <p class="font-roboto text-gray-600 mt-1">
+                                Projects delivered with measurable ROI and adoption
+                            </p>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="flex items-start space-x-4">
+                            <span class="font-playfair text-4xl font-bold text-brand-dark-2">5*</span>
+                            <p class="font-roboto text-gray-600 mt-1">
+                                Client satisfaction rating backed by long-term partnerships
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Image Column (Amoeba + Glassmorphism Style) -->
+
+                <!-- Using brand-light-1, brand-light-2, and brand-dark-2 from your theme -->
+                <div
+                    class="absolute -top-10 -left-10 w-80 h-80 bg-gradient-to-tr from-brand-light-1/30 via-brand-light-2/20 to-brand-dark-2/30 blur-3xl opacity-60 rounded-[60%_40%_30%_70%_/_50%_60%_40%_50%] animate-[morph_10s_ease-in-out_infinite] -z-10 reveal">
+                </div>
+
+                <!-- Glassmorphic Image Card -->
+                <div
+                    class="relative backdrop-blur-lg bg-white/10 border border-white/20 shadow-2xl rounded-3xl overflow-hidden p-2">
+                    <img src="about us.jpg" alt="Our team at AppDost" class="w-full h-auto rounded-2xl">
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </section>
+    <!-- === END: About Us Section === -->
+
+    <!-- === What We Do Section (Services) === -->
+    <section id="what-we-do" class="bg-gray-100 py-20 lg:py-24 reveal">
+        <div class="container mx-auto max-w-7xl px-4">
+            <!-- Heading -->
+            <div class="text-center mb-12">
+                <h3 class="font-playfair text-4xl lg:text-5xl font-bold text-brand-dark-1">
+                    What We Do
+                </h3>
+            </div>
+
+            <!-- Service Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
+                <!-- Card 1: UI/UX Design -->
+                <div
+                    class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:scale-[1.03] hover:shadow-2xl border-t-4 border-brand-light-1">
+                    <img src="ui-ux-design-process.webp" alt="UI/UX Design"
+                        class="w-full h-auto rounded-lg object-cover mb-4 aspect-video">
+                    <div class="flex-grow">
+                        <h4 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">UI/UX Design</h4>
+                        <p class="font-roboto text-gray-600 text-base">
+                            Crafting intuitive, user-centric designs that guarantee exceptional user satisfaction and
+                            engagement.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Custom Software Development -->
+                <div
+                    class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:scale-[1.03] hover:shadow-2xl border-t-4 border-brand-light-1">
+                    <img src="Custom-software-development.jpg" alt="Custom Software Development"
+                        class="w-full h-auto rounded-lg object-cover mb-4 aspect-video">
+                    <div class="flex-grow">
+                        <h4 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">Custom Software Development
+                        </h4>
+                        <p class="font-roboto text-gray-600 text-base">
+                            Building robust, scalable enterprise solutions tailored to your business needs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Web Development -->
+                <div
+                    class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:scale-[1.03] hover:shadow-2xl border-t-4 border-brand-light-1">
+                    <img src="webdev.webp" alt="Web Development"
+                        class="w-full h-auto rounded-lg object-cover mb-4 aspect-video">
+                    <div class="flex-grow">
+                        <h4 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">Web Development</h4>
+                        <p class="font-roboto text-gray-600 text-base">
+                            Responsive, high-performance web apps using cutting-edge frameworks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Mobile App Development -->
+                <div
+                    class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:scale-[1.03] hover:shadow-2xl border-t-4 border-brand-light-1">
+                    <img src="mobileapp.jpg" alt="Mobile App Development"
+                        class="w-full h-auto rounded-lg object-cover mb-4 aspect-video">
+                    <div class="flex-grow">
+                        <h4 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">Mobile App Development</h4>
+                        <p class="font-roboto text-gray-600 text-base">
+                            Native & cross-platform apps that users love — iOS, Android, and beyond.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Full-Stack Development -->
+                <div
+                    class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:scale-[1.03] hover:shadow-2xl border-t-4 border-brand-light-1 lg:col-start-2 xl:col-start-auto">
+                    <img src="full-stack.jpg" alt="Full-Stack Development"
+                        class="w-full h-auto rounded-lg object-cover mb-4 aspect-video">
+                    <div class="flex-grow">
+                        <h4 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">Full-Stack Development</h4>
+                        <p class="font-roboto text-gray-600 text-base">
+                            Frontend elegance, backend power, and cloud scalability — all in one place.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 6: Digital Transformation -->
+                <div
+                    class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:scale-[1.03] hover:shadow-2xl border-t-4 border-brand-light-1">
+                    <img src="digital-transform.jpg" alt="Digital Transformation"
+                        class="w-full h-auto rounded-lg object-cover mb-4 aspect-video">
+                    <div class="flex-grow">
+                        <h4 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">Digital Transformation</h4>
+                        <p class="font-roboto text-gray-600 text-base">
+                            Helping businesses modernize with strategic digital solutions & cloud migration.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- === END: What We Do Section === -->
+
+    <!-- === UPDATED: Featured Work Section (3D Carousel) === -->
+    <section id="featured-work" class="bg-white py-20 lg:py-24">
+        <div class="container mx-auto max-w-7xl px-4 text-center reveal">
+
+            <!-- Pre-heading -->
+            <p class="font-roboto text-sm text-gray-500 font-medium tracking-wider uppercase">
+                Featured Work
+            </p>
+
+            <!-- Main Heading -->
+            <h2
+                class="font-playfair text-4xl lg:text-5xl font-bold text-brand-dark-1 mt-3 !leading-tight max-w-4xl mx-auto">
+                Real-world launches delivering
+                <span class="text-brand-light-1">measurable outcomes</span>
+            </h2>
+
+            <!-- 3D Semicircle Carousel Wrapper -->
+            <!-- The h-[400px] ensures space for the 3D rotation without overlapping adjacent sections -->
+            <div class="relative w-full h-[450px] mt-16 perspective-1000">
+
+                <div id="carousel-container"
+                    class="carousel-container preserve-3d transition-transform duration-700 ease-in-out">
+
+                    <div class="carousel-card" data-index="0">
+                        <div class="group relative bg-white rounded-2xl shadow-xl overflow-hidden h-full w-full">
+                            <!-- Project Image -->
+                            <img src="doctor.webp" alt="ApkeDoctorG project image"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+
+                            <!-- Heading + Description -->
+                            <div
+                                class="absolute bottom-0 left-0 w-full px-4 pb-6 bg-gradient-to-t from-black/70 to-transparent z-20 text-left">
+                                <h3
+                                    class="font-playfair text-xl sm:text-2xl md:text-2xl lg:text-3xl font-bold text-white">
+                                    ApkeDoctorG
+                                </h3>
+                                <p
+                                    class="font-roboto text-white text-xs sm:text-sm md:text-sm lg:text-base mt-1 leading-snug">
+                                    Healthcare appointment booking app for doctors and patients.
+                                </p>
+                            </div>
+
+                            <!-- Tech Stack Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 rounded-2xl z-30">
+                                <div class="text-center text-white">
+                                    <p class="font-roboto font-semibold text-lg uppercase tracking-wider mb-2">Tech
+                                        Stack</p>
+                                    <p class="text-sm">Spring Boot, React Native, PostgreSQL, AWS</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- Project Card 2: BEU Mate App - FIX APPLIED -->
+                    <div class="carousel-card" data-index="1">
+                        <div class="group relative bg-white rounded-2xl shadow-xl overflow-hidden h-full w-full">
+                            <img src="beu.png" alt="BEU Mate App project image"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 flex flex-col justify-end px-4 pt-8 pb-4 bg-gradient-to-t from-black/70 to-transparent z-20 text-left">
+                                <h3 class="font-playfair text-3xl font-bold text-white">BEU Mate App</h3>
+                                <p
+                                    class="font-roboto text-gray-300 text-sm mt-2 opacity-100 group-hover:hidden transition-opacity duration-300">
+                                    Community app for BEU students and alumni with event and post management.</p>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-brand-dark-2/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 rounded-2xl z-30">
+                                <div class="text-center text-white">
+                                    <p class="font-roboto font-semibold text-lg uppercase tracking-wider mb-2">Tech
+                                        Stack</p>
+                                    <p class="text-sm">React Native, Spring Boot, MySQL</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3: TheWeddingsChapter - FIX APPLIED -->
+                    <div class="carousel-card" data-index="2">
+                        <div class="group relative bg-white rounded-2xl shadow-xl overflow-hidden h-full w-full">
+                            <img src="wedding.png"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 flex flex-col justify-end px-4 pt-8 pb-4 bg-gradient-to-t from-black/70 to-transparent z-20 text-left">
+                                <h3 class="font-playfair text-3xl font-bold text-white">TheWeddingsChapter</h3>
+                                <p
+                                    class="font-roboto text-gray-300 text-sm mt-2 opacity-100 group-hover:hidden transition-opacity duration-300">
+                                    Wedding management platform connecting vendors and customers.</p>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-brand-dark-2/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 rounded-2xl z-30">
+                                <div class="text-center text-white">
+                                    <p class="font-roboto font-semibold text-lg uppercase tracking-wider mb-2">Tech
+                                        Stack</p>
+                                    <p class="text-sm">Angular, Spring Boot, AWS</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4: DevSkillQuest - FIX APPLIED -->
+                    <div class="carousel-card" data-index="3">
+                        <div class="group relative bg-white rounded-2xl shadow-xl overflow-hidden h-full w-full">
+                            <img src="coding-night.jpeg" alt="DevSkillQuest project image"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 flex flex-col justify-end px-4 pt-8 pb-4 bg-gradient-to-t from-black/70 to-transparent z-20 text-left">
+                                <h3 class="font-playfair text-3xl font-bold text-white">DevSkillQuest</h3>
+                                <p
+                                    class="font-roboto text-gray-300 text-sm mt-2 opacity-100 group-hover:hidden transition-opacity duration-300">
+                                    EdTech platform for learning, internships, and technical assessments.</p>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-brand-dark-2/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 rounded-2xl z-30">
+                                <div class="text-center text-white">
+                                    <p class="font-roboto font-semibold text-lg uppercase tracking-wider mb-2">Tech
+                                        Stack</p>
+                                    <p class="text-sm">React.js, Spring Boot, PostgreSQL</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-center space-x-6 mt-12">
+                <button id="prev-btn"
+                    class="bg-brand-dark-2 text-white p-4 rounded-full shadow-lg hover:bg-brand-dark-3 transition-colors duration-300">
+                    <i data-lucide="arrow-left" class="h-6 w-6"></i>
+                </button>
+                <button id="next-btn"
+                    class="bg-brand-dark-2 text-white p-4 rounded-full shadow-lg hover:bg-brand-dark-3 transition-colors duration-300">
+                    <i data-lucide="arrow-right" class="h-6 w-6"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+    <!-- === END: Featured Work Section === -->
+
+    <!-- === UPDATED: Why Choose AppDost Pinboard Section === -->
+    <section id="why-choose-us" class="pinboard-container bg-gray-100 py-20 lg:py-24 reveal">
+        <div class="container mx-auto max-w-7xl px-4 text-center">
+
+            <!-- Main Heading (Italic Tilt + Accent Color) -->
+            <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-brand-dark-1 italic mt-3 !leading-tight mb-16">
+                Why <span class="text-appdost-accent" style="text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);">Choose
+                    AppDost?</span>
+            </h2>
+
+            <!-- SVG Connector Layer for clean dashed lines -->
+            <div class="hidden lg:block absolute inset-0 z-10 pointer-events-none">
+                <svg id="connector-svg" class="w-full h-full" style="overflow: visible;">
+                    <!-- Lines will be dynamically generated here by JS -->
+                </svg>
+            </div>
+
+            <!-- Desktop Pinboard Grid Layout (6 cards in a 3x2 or 2x3 layout) -->
+            <!-- Adjusted grid to be 3 columns to center the 6 cards logically (3 top, 3 bottom) -->
+            <div id="pinboard-grid"
+                class="hidden lg:grid pinboard-grid grid-cols-3 gap-y-16 gap-x-12 items-start justify-center relative z-20">
+
+                <!-- ROW 1 (3 Cards) -->
+
+                <!-- 1. Experienced Developers (Top Left) -->
+                <div id="card-1"
+                    class="paper-card relative p-6 rounded-xl h-56 transform rotate-[-2deg] hover:rotate-[0deg] transition-all">
+                    <div class="pin"></div>
+                    <i data-lucide="award" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Experienced Team</h3>
+                    <p class="font-roboto text-sm text-gray-700">Experienced Developers & Designers who deliver
+                        excellence.</p>
+                </div>
+
+                <!-- 2. End-to-End Solutions (Top Center) - Now the visual center of the top row -->
+                <div id="card-main"
+                    class="paper-card relative p-8 rounded-xl h-64 shadow-2xl bg-white transform rotate-[0.5deg]">
+                    <div class="pin"></div>
+                    <i data-lucide="layers" class="w-10 h-10 text-brand-dark-2 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">End-to-End Solutions</h3>
+                    <p class="font-roboto text-base text-gray-700 font-semibold mt-4">
+                        Comprehensive IT & Digital Solutions under one single roof.
+                    </p>
+                </div>
+
+                <!-- 3. Scalable Architecture (Top Right) -->
+                <div id="card-5"
+                    class="paper-card relative p-6 rounded-xl h-56 transform rotate-[2deg] hover:rotate-[0deg] transition-all">
+                    <div class="pin"></div>
+                    <i data-lucide="cloud" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Scalable & Secure</h3>
+                    <p class="font-roboto text-sm text-gray-700">Scalable, Secure, and Cloud-Ready Architecture for
+                        growth.</p>
+                </div>
+
+                <!-- ROW 2 (3 Cards) -->
+
+                <!-- 4. On-time Delivery (Bottom Left) -->
+                <div id="card-2"
+                    class="paper-card relative p-6 rounded-xl h-56 transform rotate-[-1deg] hover:rotate-[0deg] transition-all">
+                    <div class="pin"></div>
+                    <i data-lucide="truck" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">On-time Delivery</h3>
+                    <p class="font-roboto text-sm text-gray-700">Guaranteed On-time Delivery with Transparent
+                        Communication.</p>
+                </div>
+
+                <!-- 5. Long-Term Support (Bottom Center) - Moved up to join the main grid -->
+                <div id="card-6"
+                    class="paper-card relative p-6 rounded-xl h-56 transform rotate-[-0.5deg] hover:rotate-[0deg] transition-all">
+                    <div class="pin"></div>
+                    <i data-lucide="life-buoy" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Long-Term Support</h3>
+                    <p class="font-roboto text-sm text-gray-700">Dedicated Long-Term Support and proactive Maintenance.
+                    </p>
+                </div>
+
+                <!-- 6. Affordable Pricing (Bottom Right) -->
+                <div id="card-4"
+                    class="paper-card relative p-6 rounded-xl h-56 transform rotate-[1deg] hover:rotate-[0deg] transition-all">
+                    <div class="pin"></div>
+                    <i data-lucide="dollar-sign" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Affordable Pricing</h3>
+                    <p class="font-roboto text-sm text-gray-700">Cost-effective solutions specifically designed for
+                        Startups.</p>
+                </div>
+
+            </div>
+
+            <!-- Mobile Stacked Layout (Visible on Small Screens) -->
+            <div class="lg:hidden space-y-8 mt-12">
+
+                <!-- MAIN CARD (First) -->
+                <div class="paper-card relative p-6 rounded-xl transform rotate-0">
+                    <div class="pin"></div>
+                    <i data-lucide="layers" class="w-10 h-10 text-brand-dark-2 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-2xl font-bold text-brand-dark-2 mb-2">End-to-End Solutions</h3>
+                    <p class="font-roboto text-base text-gray-700 font-semibold mt-4">
+                        Comprehensive IT & Digital Solutions under one single roof.
+                    </p>
+                </div>
+
+                <!-- Other Points Stacked -->
+                <div class="paper-card relative p-6 rounded-xl transform rotate-0">
+                    <div class="pin"></div>
+                    <i data-lucide="award" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Experienced Team</h3>
+                    <p class="font-roboto text-sm text-gray-700">Experienced Developers & Designers who deliver
+                        excellence.</p>
+                </div>
+
+                <!-- Long Term Support -->
+                <div class="paper-card relative p-6 rounded-xl transform rotate-0">
+                    <div class="pin"></div>
+                    <i data-lucide="life-buoy" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Long-Term Support</h3>
+                    <p class="font-roboto text-sm text-gray-700">Dedicated Long-Term Support and proactive Maintenance.
+                    </p>
+                </div>
+
+                <div class="paper-card relative p-6 rounded-xl transform rotate-0">
+                    <div class="pin"></div>
+                    <i data-lucide="cloud" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Scalable & Secure</h3>
+                    <p class="font-roboto text-sm text-gray-700">Scalable, Secure, and Cloud-Ready Architecture for
+                        growth.</p>
+                </div>
+
+                <div class="paper-card relative p-6 rounded-xl transform rotate-0">
+                    <div class="pin"></div>
+                    <i data-lucide="truck" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">On-time Delivery</h3>
+                    <p class="font-roboto text-sm text-gray-700">Guaranteed On-time Delivery with Transparent
+                        Communication.</p>
+                </div>
+
+                <div class="paper-card relative p-6 rounded-xl transform rotate-0">
+                    <div class="pin"></div>
+                    <i data-lucide="dollar-sign" class="w-8 h-8 text-brand-light-1 mx-auto mb-3"></i>
+                    <h3 class="font-playfair text-xl font-bold text-brand-dark-2 mb-2">Affordable Pricing</h3>
+                    <p class="font-roboto text-sm text-gray-700">Cost-effective solutions specifically designed for
+                        Startups.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- === END: Why Choose AppDost Pinboard Section === -->
+    <!-- SECTION 1: MEET THE TEAM -->
+    <section id="team-section" class="py-12 md:py-20 reveal">
+        <header class="text-center mb-16">
+            <h2 class="text-5xl font-extrabold text-[#111826] mb-4">Meet the Team</h2>
+            <p class="text-xl text-gray-600">The exceptional people driving our mission forward.</p>
+        </header>
+
+        <!-- Team Profiles Grid - Uses flex to ensure horizontal photo alignment -->
+        <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+
+            <!-- 1. CEO Profile (Highest Highlight & Unique Icon) -->
+            <div class="team-card w-full max-w-[200px] text-center p-4">
+                <div class="profile-image-container mx-auto highlight-ceo mb-4">
+                    <!-- Image Src Placeholder -->
+                    <img src="ceo.jpg" alt="CEO Profile Picture"
+                        class="w-full h-full object-cover rounded-full img-placeholder">
+                    <!-- Icon for CEO (Crown/Star) -->
+                    <svg class="icon-ceo w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 2L15 8H9L12 2Z" />
+                        <circle cx="12" cy="18" r="4" />
+                        <path d="M17 22H7M14 10a2 2 0 0 0-4 0m0 0v2m0 0v2" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-[#111826]">Priyesranjan</h3>
+                <p class="text-sm text-[#1EB7D9] font-semibold">Chief Executive Officer</p>
+            </div>
+
+            <!-- 2. Technical Profile (Medium Highlight) -->
+            <div class="team-card w-full max-w-[200px] text-center p-4">
+                <div class="profile-image-container mx-auto highlight-dev mb-4">
+                    <!-- Image Src Placeholder -->
+                    <img src="technical.jpg" alt="Technical Profile Picture"
+                        class="w-full h-full object-cover rounded-full img-placeholder">
+                    <!-- Icon for Technical/Dev (Code) -->
+                    <svg class="icon-dev w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-[#111826]">Bajrangi Lal</h3>
+                <p class="text-sm text-[#024873] font-semibold">Lead Developer</p>
+            </div>
+
+            <!-- 3. HR Profile (Low Highlight) -->
+            <div class="team-card w-full max-w-[200px] text-center p-4">
+                <div class="profile-image-container mx-auto highlight-low mb-4">
+                    <!-- Image Src Placeholder -->
+                    <img src="hr.jpg" alt="HR Profile Picture"
+                        class="w-full h-full object-cover rounded-full img-placeholder">
+                    <!-- Icon for HR (Users/People) -->
+                    <svg class="icon-low w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-[#111826]">Rohit Raj</h3>
+                <p class="text-sm text-gray-500 font-semibold">HR Manager</p>
+            </div>
+
+            <!-- 4. Intern Profile (Very Low Highlight) -->
+            <div class="team-card w-full max-w-[200px] text-center p-4">
+                <div class="profile-image-container mx-auto highlight-low mb-4">
+                    <!-- Image Src Placeholder -->
+                    <img src="intern.jpg" alt="Intern Profile Picture"
+                        class="w-full h-full object-cover rounded-full img-placeholder">
+                    <!-- Icon for Intern (Lightbulb for learning) -->
+                    <svg class="icon-low w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M15 14c.2-1 .2-2 0-3c-.1-1.3-.8-2.5-2.2-3.2A6.2 6.2 0 0 0 12 3.5a6.2 6.2 0 0 0-2.8 1.3C7.8 6.5 7.1 7.7 7 9c-.2 1-.2 2 0 3" />
+                        <path d="M12 22a4 4 0 0 0 4-4H8a4 4 0 0 0 4 4z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-[#111826]">Madhav Beri</h3>
+                <p class="text-sm text-gray-500 font-semibold">Frontend Devloper Intern</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- SECTION 3: TECHNOLOGIES WE MASTER (New Animated Section) -->
+    <section id="tech-scroll-section" class="py-12 md:py-20 bg-white">
+        <header class="text-center mb-12">
+            <h2 class="text-5xl font-extrabold text-[#111826] mb-4 font-['Playfair_Display']">
+                Technologies We <span class="text-[#1EB7D9]">Master</span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                We leverage cutting-edge technologies to build robust, scalable, and innovative solutions.
+            </p>
+        </header>
+
+        <div class="scroll-container w-full py-8">
+            <!-- The content is duplicated in the JS function below for seamless infinite scroll. -->
+            <div id="tech-list" class="scroll-content">
+                <!-- Content will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- NEW SIMPLIFIED SECTION: SUPPORTED AND RECOGNISED BY (Minimalist Logo Strip Style) -->
+    <section id="recognition-section" class="recognition-strip py-6 sm:py-8 border-t border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs tracking-widest uppercase font-bold text-gray-400 mb-4">
+                Recognized and Validated By
+            </p>
+
+            <!-- Row of Recognition Names/Logos (Flexbox for centering and wrapping) -->
+            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8">
+
+                <!-- Using plain text with bold, professional styling to mimic logos -->
+                <div class="recognition-name-tag">AICTE</div>
+                <div class="recognition-name-tag">ISO-9001</div>
+                <div class="recognition-name-tag">MEME</div>
+                <div class="recognition-name-tag">Microsoft Startup</div>
+                <div class="recognition-name-tag">Google Partner</div>
+                <div class="recognition-name-tag">Startup India</div>
+                <div class="recognition-name-tag">Government of Bihar</div>
+                <div class="recognition-name-tag">GEC Banka</div>
+
+            </div>
+        </div>
+    </section>
+    <!-- SECTION 2: JOIN OUR TEAM & CONTACT FORM (Updated to include form) -->
+    <section id="join-us-section" class="py-12 md:py-20 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Heading and Team Circles -->
+            <div class="text-center mb-12">
+                <h2 class="text-6xl font-extrabold text-[#111826] mb-4 font-['Playfair_Display']">
+                    Join our Team / <span class="text-[#1EB7D9]">Contact Us</span>
+                </h2>
+                <p class="text-xl text-gray-600 mb-8">
+                    We'd love to hear from you. Get in touch with our team.
+                </p>
+                <!-- Team Circles from Sample Image -->
+                <div class="flex justify-center -space-x-2 mb-12">
+                    <div class="team-circle circle-1"></div>
+                    <div class="team-circle circle-2"></div>
+                    <div class="team-circle circle-3"></div>
+                    <div class="team-circle circle-4"></div>
+                    <!-- '+6' Circle -->
+                    <div class="team-circle circle-more text-lg shadow-inner ring-2 ring-gray-100">+6</div>
+                </div>
+            </div>
+
+            <!-- Contact Form and Details Section (Two-column grid) -->
+            <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 bg-gray-50 p-8 rounded-2xl shadow-xl border border-gray-200">
+
+                <!-- LEFT COLUMN: CONTACT FORM -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <h3 class="text-3xl font-bold text-[#024873] mb-6 font-['Playfair_Display']">
+                        Send us a Message
+                    </h3>
+                    <form id="contact-form" class="space-y-4">
+
+                        <!-- Name -->
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name *</label>
+                            <input type="text" id="name" name="name" class="input-field" placeholder="Full Name"
+                                required>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Your Email *</label>
+                            <input type="email" id="email" name="email" class="input-field"
+                                placeholder="you@example.com" required>
+                        </div>
+
+                        <!-- Subject -->
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject *</label>
+                            <input type="text" id="subject" name="subject" class="input-field"
+                                placeholder="e.g., Partnership Inquiry" required>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message *</label>
+                            <textarea id="message" name="message" rows="4" class="input-field resize-none"
+                                placeholder="How can we help you?" required></textarea>
+                        </div>
+
+                        <div id="validation-message" class="text-sm text-red-600 hidden mt-2">
+                            Please fill in all required fields correctly.
+                        </div>
+
+                        <button type="submit" class="submit-btn w-full">
+                            Send Message
+                        </button>
+                    </form>
+                    <div id="success-message"
+                        class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg font-medium text-sm">
+                        Thank you! Your message has been prepared (check console for JSON payload). We'll be in touch
+                        soon.
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: CONTACT INFO & SOCIAL LINKS -->
+                <div class="p-6">
+                    <h3 class="text-3xl font-bold text-[#111826] mb-6 font-['Playfair_Display']">
+                        Reach Out Directly
+                    </h3>
+
+                    <!-- Contact Details -->
+                    <div class="space-y-6 mb-10">
+
+                        <!-- Email -->
+                        <div class="flex items-start space-x-4">
+                            <!-- Mail Icon -->
+
+                            <div>
+                                <p class="text-lg font-semibold text-gray-700">Email Address</p>
+                                <a href="mailto:info@appdost.com"
+                                    class="text-[#024873] hover:text-[#1EB7D9] transition duration-200">info@appdost.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start space-x-4">
+                            <!-- Phone Icon -->
+
+                            <div>
+                                <p class="text-lg font-semibold text-gray-700">Call Us</p>
+                                <a href="tel:+917635075422"
+                                    class="text-[#024873] hover:text-[#1EB7D9] transition duration-200">+91 76350
+                                    75422</a>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="flex items-start space-x-4">
+                            <!-- Location Icon -->
+
+                            <div>
+                                <p class="text-lg font-semibold text-gray-700">Office Location (HQ)</p>
+                                <p class="text-gray-600">Banka, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div>
+                        <h4 class="text-xl font-bold text-[#111826] mb-4">Connect with Us</h4>
+                        <div class="flex space-x-6">
+
+                            <!-- LinkedIn Icon (Placeholder Link) -->
+                            <a href="https://www.linkedin.com/posts/appdost-complete-it-solution_hiring-internship-digitalmarketing-activity-7391819451828064256-vBu3"
+                                target="_blank" class="text-[#1EB7D9] hover:text-[#024873] transition duration-200"
+                                title="LinkedIn">
+                                <i class="fa-brands fa-linkedin" style="color: #74C0FC;"></i>
+                            </a>
+
+                            <!-- Gmail/Email Icon (Placeholder Link) -->
+                            <a href="mailto:info@appdost.com"
+                                class="text-[#1EB7D9] hover:text-[#024873] transition duration-200" title="Email">
+                                <i class="fa-solid fa-envelope" style="color: #74C0FC;"></i>
+                            </a>
+
+                            <!-- Phone Icon (Placeholder Link) -->
+                            <a href="tel:+917635075422"
+                                class="text-[#1EB7D9] hover:text-[#024873] transition duration-200" title="Phone">
+                                <i class="fa-solid fa-phone fa-shake" style="color: #74C0FC;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- NEW FOOTER SECTION (Based on uploaded image and requirements) -->
+    <footer class="bg-[#111826] text-white pt-16 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+
+                <!-- Column 1: Company Info -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <!-- App Logo Placeholder (src="company logo") -->
+                        <img src="appdostlogo.png" alt="AppDost Logo" class="w-10 h-10 object-contain">
+                        <div>
+                            <p class="text-2xl font-bold text-white">AppDost</p>
+                            <p class="text-sm font-light text-[#1EB7D9] mt-[-4px]">COMPLETE IT SOLUTION</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Delivering innovative IT solutions since 2025. We transform ideas into powerful digital
+                        experiences with cutting-edge technology and expert craftsmanship.
+                    </p>
+
+                    <!-- Stats Section (10+ 4+ 1) -->
+                    <div class="flex space-x-6 pt-2">
+                        <div class="text-center">
+                            <p class="text-3xl font-extrabold text-[#1EB7D9]">10+</p>
+                            <p class="text-xs text-gray-500">Web Projects</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-extrabold text-[#2EDFF2]">4+</p>
+                            <p class="text-xs text-gray-500">Android Apps</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-extrabold text-[#1EB7D9]">1</p>
+                            <p class="text-xs text-gray-500">CRM System</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li>
+                            <a href="#" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#what-we-do" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Services
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#join-us-section" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Careers
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Blog
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contact" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Contact
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Our Services -->
+                <div>
+                    <h3 class="footer-heading">Our Services</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li>
+                            <a href="#" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Android App Development
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#what-we-do" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Web Development
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#what-we-do" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> UI/UX Design
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#what-we-do" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> CRM Software
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#what-we-do" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Cloud Solutions
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#what-we-do" class="flex items-center footer-link">
+                                <span class="footer-icon mr-3">&rarr;</span> Cybersecurity
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info & Location -->
+                <div>
+                    <h3 class="footer-heading">Contact Info</h3>
+                    <div class="space-y-4 text-sm text-gray-300">
+
+                        <!-- Email -->
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-5 h-5 mt-1 text-[#1EB7D9] flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                            <p><a href="mailto:contact@appdost.in" class="footer-link">contact@appdost.in</a></p>
+                        </div>
+
+                        <!-- Phones -->
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-5 h-5 mt-1 text-[#1EB7D9] flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.5l1 4h5l1-4H19a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 9l3-3m0 0l3 3m-3-3v12"></path>
+                            </svg>
+                            <div class="space-y-1">
+                                <p>+91 76350 75422</p>
+                                <p>+91 11 6929 0750</p>
+                            </div>
+                        </div>
+
+                        <!-- Timing -->
+                        <div class="space-y-1 pt-2">
+                            <p>Mon - Sat: 9:00 AM - 6:00 PM IST</p>
+                        </div>
+
+                        <!-- Location & Map (Clickable as requested) -->
+                        <div class="pt-4">
+                            <p class="font-bold text-white mb-2">3 Offices: Banka (HQ), Motihari, Patna</p>
+                            <!-- Clickable Map Link (Dev Edge - Google Maps) -->
+                            <a href="https://www.google.com/maps/place/Dev+Edge/@25.5926736,84.5997589,9z/data=!4m6!3m5!1s0x39f0ff540b33522f:0x3fbd68263bc0a0a!8m2!3d24.8226201!4d86.9242952!16s%2Fg%2F11ycxp26jw?entry=ttu&g_ep=EgoyMDI1MTAxNC4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block rounded-lg overflow-hidden shadow-lg hover:ring-2 hover:ring-[#1EB7D9] transition duration-300">
+                                <!-- Map Image Placeholder (src="location map") -->
+                                <img src="location.png" alt="Map of Dev Edge Location"
+                                    class="w-full h-auto object-cover">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="border-t border-gray-800 mt-16 pt-8 text-center">
+                <p class="text-sm text-gray-500">
+                    &copy; 2025 AppDost Pvt. Ltd. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Floating WhatsApp Icon -->
+    <a href="https://wa.me/YOUR_NUMBER_HERE" target="_blank"
+        class="whatsapp-glow fixed bottom-4 left-4 z-40 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg">
+        <i class="fa-brands fa-whatsapp fa-2x"></i>
+
+    </a>
+    <!-- CHATBOT FLOATING BUTTON -->
+    <div id="chatbot-button">
+        <i class="fa-solid fa-robot fa-fade" style="color: #63E6BE;"></i>
+    </div>
+    <!-- CHATBOT WINDOW -->
+    <div id="chatbot-window">
+        <div class="chatbot-header">
+            <span>AppDost Assistant</span>
+            <button id="chatbot-close">&times;</button>
+        </div>
+
+        <div class="chatbot-body">
+            <label>Name</label>
+            <input type="text" id="cb-name" placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" id="cb-email" placeholder="Enter your email">
+
+            <label>Your Message</label>
+            <textarea id="cb-msg" placeholder="How can we help you?"></textarea>
+
+            <button id="cb-submit">Submit</button>
+
+            <div id="cb-success">Your message is ready to send!</div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

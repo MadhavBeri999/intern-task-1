@@ -1,0 +1,659 @@
+/* Define custom font families */
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-roboto {
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Navbar scroll effect */
+.navbar-transparent {
+    background-color: transparent;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.navbar-scrolled {
+    background-color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Brand text (AppDost + subtitle) default = white */
+.brand span,
+.brand p {
+    color: white;
+}
+
+/* Brand text when navbar is scrolled */
+.navbar-scrolled .brand span,
+.navbar-scrolled .brand p {
+    color: #024873 !important;
+    /* darker blue family */
+}
+
+/* Nav links default */
+.nav-link {
+    color: white;
+    transition: color 0.25s ease;
+}
+
+/* Nav links on scroll */
+.navbar-scrolled .nav-link {
+    color: #0AA3B0 !important;
+}
+
+/* Hover color */
+.nav-link:hover {
+    color: #2EDFF2 !important;
+}
+
+
+
+/* Hero video background */
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120vh;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.6);
+    /* Darken video */
+}
+
+/* Overlay for video */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(2, 40, 89, 0.3);
+    /* Dark blue overlay */
+    z-index: -1;
+}
+
+/* WhatsApp button glow animation */
+.whatsapp-glow {
+    animation: glow 1.5s infinite ease-in-out;
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px #25D366, 0 0 20px #25D366;
+    }
+
+    50% {
+        box-shadow: 0 0 20px #25D366, 0 0 30px #25D366;
+    }
+}
+
+
+
+/* --- 3D Carousel Styles for Projects --- */
+
+/* Define radius and card dimensions using CSS variables for easy adjustment */
+:root {
+    --carousel-radius: 400px;
+    /* Distance from center to card face (simulates semicircle depth) */
+    --card-width: 350px;
+    --card-height: 350px;
+}
+
+.perspective-1000 {
+    perspective: 1000px;
+    /* Gives the 3D depth effect */
+    overflow: hidden;
+    /* Important to hide the cards when they rotate too far back */
+}
+
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+
+.carousel-container {
+    position: absolute;
+    width: var(--card-width);
+    height: var(--card-height);
+    /* Center the 3D rotation system in the wrapper */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.carousel-card {
+    position: absolute;
+    display: flex;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Default opacity for non-active cards */
+    opacity: 0.7;
+    transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out, z-index 0.7s step-end;
+
+    backface-visibility: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Card-specific transforms to place them in the circle (90deg separation for 4 cards) */
+.carousel-card:nth-child(1) {
+    transform: rotateY(0deg) translateZ(var(--carousel-radius));
+}
+
+.carousel-card:nth-child(2) {
+    transform: rotateY(90deg) translateZ(var(--carousel-radius));
+}
+
+.carousel-card:nth-child(3) {
+    transform: rotateY(180deg) translateZ(var(--carousel-radius));
+}
+
+.carousel-card:nth-child(4) {
+    transform: rotateY(270deg) translateZ(var(--carousel-radius));
+}
+
+/* Adjust for mobile responsiveness */
+@media (max-width: 768px) {
+    :root {
+        --carousel-radius: 200px;
+        --card-width: 250px;
+        --card-height: 250px;
+    }
+}
+
+/* --- New: Styles for the "Why Choose AppDost" Pinboard Section --- */
+.pinboard-container {
+    /* Enable absolute positioning of lines relative to this section */
+    position: relative;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.paper-card {
+    /* Realistic Paper Effect */
+    background-color: #fcfcfc;
+    /* Very light off-white */
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    /* Slight random tilt */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    cursor: default;
+}
+
+.paper-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: scale(1.01) rotate(0.5deg);
+}
+
+/* Pin styling */
+.pin {
+    position: absolute;
+    top: -10px;
+    /* Adjust to sit above the card */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    /* Red color for the pin */
+    background: radial-gradient(circle at 30% 30%, #ff6666, #cc0000);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    z-index: 50;
+    /* Simple pin texture effect */
+    border: 2px solid #fff;
+}
+
+/* Connector Line Styling (Used for the desktop connections) */
+.connector {
+    position: absolute;
+    border-top: 2px dashed #a0a0a0;
+    /* Dashed line effect */
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Specific mobile adjustments */
+@media (max-width: 768px) {
+    .pinboard-grid {
+        /* Force stacked layout on mobile */
+        grid-template-columns: 1fr !important;
+    }
+
+    .paper-card {
+        /* Remove tilt on mobile for better readability */
+        transform: rotate(0deg) !important;
+    }
+
+    .connector {
+        /* Hide connectors on mobile to simplify stacked layout */
+        display: none;
+    }
+
+    .pin {
+        /* Position pins consistently on top center */
+        left: 50%;
+    }
+}
+
+
+/* Custom class for image placeholder */
+.img-placeholder {
+    background-color: #e5e7eb;
+    /* Light Gray */
+    color: #4b5563;
+    /* Dark Gray */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Base styles for the profile card image container (ensuring all images are level) */
+.profile-image-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: relative;
+    /* Using outline property for non-offset rings */
+    outline-style: solid;
+    outline-width: 0px;
+    outline-offset: 0px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* 1. CEO Profile (Highest Highlight) */
+.highlight-ceo {
+    /* Strong Shadow: Soft glow effect using Primary Highlight on a light BG */
+    box-shadow: 0 0 20px rgba(30, 183, 217, 0.7), 0 0 8px rgba(46, 223, 242, 0.4);
+    /* Outer Ring/Border Effect */
+    outline-width: 4px;
+    outline-color: #2EDFF2;
+    /* Lightest Cyan for a sharp ring */
+}
+
+/* 2. Developer/Technical (Medium Highlight) */
+.highlight-dev {
+    /* Medium Shadow: Muted shadow using Medium Blue */
+    box-shadow: 0 0 15px rgba(2, 72, 115, 0.4);
+    /* Outer Ring/Border Effect */
+    outline-width: 2px;
+    outline-color: #1EB7D9;
+    /* Primary Highlight for a clearer border */
+}
+
+/* 3. Others (HR/Intern - Very Low Highlight) */
+.highlight-low {
+    /* Very minimal shadow */
+    box-shadow: 0 0 5px rgba(17, 24, 38, 0.1);
+    /* Subtle dark border */
+    outline-width: 1px;
+    outline-color: #e5e7eb;
+    /* Subtle gray border */
+}
+
+/* Icons (positioned on top of the border/ring) */
+.icon-ceo,
+.icon-dev,
+.icon-low {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    padding: 4px;
+    border-radius: 50%;
+    background-color: white;
+    /* Match body background */
+    border: 2px solid;
+    z-index: 10;
+}
+
+.icon-ceo {
+    color: #1EB7D9;
+    /* Bright icon color */
+    border-color: #2EDFF2;
+}
+
+.icon-dev {
+    color: #024873;
+    /* Darker icon color */
+    border-color: #1EB7D9;
+}
+
+.icon-low {
+    color: #9ca3af;
+    /* Off-white icon color */
+    border-color: #e5e7eb;
+}
+
+/* Styles for the member circles in the 'Join our Team' section */
+.team-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+    /* Ensures circles are visible on the edge */
+    margin-left: -10px;
+    /* Overlap effect */
+    background-color: #d1d5db;
+    /* Default fallback background */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b5563;
+    font-weight: bold;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.team-circle:first-child {
+    margin-left: 0;
+}
+
+.team-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Custom colors for placeholders to mimic the provided design */
+.circle-1 {
+    background-color: #f472b6;
+}
+
+/* Pink */
+.circle-2 {
+    background-color: #3b82f6;
+}
+
+/* Blue */
+.circle-3 {
+    background-color: #a78bfa;
+}
+
+/* Purple */
+.circle-4 {
+    background-color: #10b981;
+}
+
+/* Green */
+.circle-more {
+    background-color: #111826;
+    color: white;
+}
+
+/* Dark More Circle */
+/* --- SECTION 3: ANIMATED TECH SCROLL STYLES --- */
+/* Keyframes for the infinite horizontal scroll (left-to-right) */
+@keyframes scroll-animation {
+    from {
+        transform: translateX(-50%);
+    }
+
+    /* Start hidden on the left */
+    to {
+        transform: translateX(0);
+    }
+
+    /* End fully scrolled to the right */
+}
+
+
+
+/* --- NEW SIMPLIFIED RECOGNITION STYLES (Logo Strip Style) --- */
+.recognition-strip {
+    padding: 1rem 0;
+    background-color: #ffffff;
+    /* White background for contrast */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.recognition-name-tag {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    /* text-sm */
+    font-weight: 700;
+    /* font-bold */
+    color: #4b5563;
+    /* Muted gray for professional look */
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+    display: inline-block;
+    transition: none;
+    /* No hover as requested */
+}
+
+/* Custom styles for the new footer (based on uploaded image) */
+.footer-heading {
+    font-size: 1.25rem;
+    /* text-xl */
+    font-weight: 700;
+    /* font-bold */
+    margin-bottom: 1.25rem;
+    /* mb-5 */
+    color: white;
+}
+
+.footer-link {
+    color: #d1d5db;
+    /* text-gray-300 */
+    transition: color 0.2s;
+}
+
+.footer-link:hover {
+    color: #1EB7D9;
+    /* Primary Highlight */
+}
+
+.footer-icon {
+    color: #1EB7D9;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* Floating Chat Button */
+#chatbot-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #111826;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 26px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    z-index: 10000;
+}
+
+/* Chatbot Window */
+#chatbot-window {
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+    width: 320px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    display: none;
+    animation: pop 0.3s ease-out;
+    z-index: 10000;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Header */
+.chatbot-header {
+    background: #111826;
+    color: white;
+    padding: 12px;
+    border-radius: 14px 14px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#chatbot-close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Body */
+.chatbot-body {
+    padding: 15px;
+    font-family: Arial;
+}
+
+.chatbot-body label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.chatbot-body input,
+.chatbot-body textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#cb-submit {
+    width: 100%;
+    padding: 10px;
+    background: #ff6f3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#cb-success {
+    margin-top: 10px;
+    display: none;
+    color: green;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* --- CONTACT FORM SPECIFIC STYLES --- */
+.input-field {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #1EB7D9;
+    box-shadow: 0 0 0 3px rgba(30, 183, 217, 0.3);
+}
+
+.submit-btn {
+    background-color: #1EB7D9;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #024873;
+}
+
+/* container */
+.scroll-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* main scrolling track */
+.scroll-content {
+  display: flex;
+  align-items: center;
+  gap: 28px;                 /* space between items */
+  white-space: nowrap;
+  will-change: transform;
+  /* animation uses CSS variables set from JS */
+  animation-name: infinite-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--scroll-speed, 15s);
+  animation-play-state: running;
+}
+
+/* keyframes use the computed --scroll-distance (negative pixel value) */
+@keyframes infinite-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--scroll-distance, -100%)); }
+}
+
+/* tech card style */
+.tech-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  flex-shrink: 0;            /* prevents shrinking on small screens */
+  user-select: none;
+}
+
+/* image inside card */
+.tech-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+}
+
+/* pause on hover (desktop) */
+.scroll-content:hover {
+  animation-play-state: paused;
+}
+
+/* Optional: slightly faster on small screens by default (JS will override with better calc) */
+@media (max-width: 768px) {
+  .scroll-content { animation-duration: var(--scroll-speed, 9s); gap: 20px; }
+}
+/* Initial hidden state */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.5s ease-out;
+}
+
+/* When visible */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
