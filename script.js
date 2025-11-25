@@ -1,13 +1,13 @@
 
 
 
-// --- 1. Page Content (JSON-like object) ---
+// --- 1. Page Content  ---
 const pageContent = {
     navLinks: [
         { title: "Home", href: "#" },
         { title: "Services", href: "#what-we-do" },
         { title: "Portfolio", href: "#featured-work" },
-        { title: "Why Us", href: "#why-choose-us" }, // Added new section link
+        { title: "Why Us", href: "#why-choose-us" },
         { title: "Career", href: "#join-us-section" },
         { title: "Blog", href: "#" },
         { title: "Contact", href: "#contact" }
@@ -84,7 +84,7 @@ function animateCounter(element, start, end, duration) {
         if (timeElapsed < duration) {
             requestAnimationFrame(animation);
         } else {
-            element.innerHTML = end; // Ensure it ends on the exact number
+            element.innerHTML = end;
         }
     }
 
@@ -212,29 +212,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // === Tech data ===
 const technologies = [
-  "React and next js",
-  "Node js and type script",
-  "AWS, azure and gcp",
-  "Python ml, analytics",
-  "Flutter",
-  "Terraform and kubernetes",
-  "Postgres",
-  "Mongo and redis",
-  "Figma",
-  "Lottie and story book"
+    "React and next js",
+    "Node js and type script",
+    "AWS, azure and gcp",
+    "Python ml, analytics",
+    "Flutter",
+    "Terraform and kubernetes",
+    "Postgres",
+    "Mongo and redis",
+    "Figma",
+    "Lottie and story book"
 ];
 
 const techLogos = {
-  "React and next js": "react.webp",
-  "Node js and type script": "nodejs.jpg",
-  "AWS, azure and gcp": "aws.webp",
-  "Python ml, analytics": "python.jpg",
-  "Flutter": "flutter-logo.png",
-  "Terraform and kubernetes": "kubernetes.webp",
-  "Postgres": "postgresql.jpg",
-  "Mongo and redis": "mongodb.png",
-  "Figma": "Figma.png",
-  "Lottie and story book": "lotie.webp"
+    "React and next js": "react.webp",
+    "Node js and type script": "nodejs.jpg",
+    "AWS, azure and gcp": "aws.webp",
+    "Python ml, analytics": "python.jpg",
+    "Flutter": "flutter-logo.png",
+    "Terraform and kubernetes": "kubernetes.webp",
+    "Postgres": "postgresql.jpg",
+    "Mongo and redis": "mongodb.png",
+    "Figma": "Figma.png",
+    "Lottie and story book": "lotie.webp"
 };
 
 // === DOM references ===
@@ -243,101 +243,101 @@ let resizeTimer = null;
 
 // Create a single card element
 function createTechCard(name) {
-  const imgSrc = techLogos[name] || "placeholder.png";
-  const card = document.createElement('div');
-  card.className = 'tech-card';
-  card.innerHTML = `
+    const imgSrc = techLogos[name] || "placeholder.png";
+    const card = document.createElement('div');
+    card.className = 'tech-card';
+    card.innerHTML = `
     <img src="${imgSrc}" alt="${name} Logo"
          onerror="this.onerror=null;this.src='https://placehold.co/64x64/f3f4f6/374151?text=Logo'"/>
     <p class="text-sm font-semibold" style="color:#111826; margin:0; text-align:center;">${name}</p>
   `;
-  return card;
+    return card;
 }
 
 // Populate and duplicate content exactly once
 function populateTechScroll() {
-  // clear previous content (safe to call multiple times)
-  techList.innerHTML = '';
+    // clear previous content (safe to call multiple times)
+    techList.innerHTML = '';
 
-  // create a DocumentFragment for performance
-  const frag = document.createDocumentFragment();
+    // create a DocumentFragment for performance
+    const frag = document.createDocumentFragment();
 
-  // first copy
-  technologies.forEach(name => frag.appendChild(createTechCard(name)));
+    // first copy
+    technologies.forEach(name => frag.appendChild(createTechCard(name)));
 
-  // second copy (duplicate)
-  technologies.forEach(name => frag.appendChild(createTechCard(name)));
+    // second copy (duplicate)
+    technologies.forEach(name => frag.appendChild(createTechCard(name)));
 
-  techList.appendChild(frag);
+    techList.appendChild(frag);
 }
 
 // Calculate scroll distance and speed to make perceived speed stable across devices
 function adjustScrollAnimation() {
-  // ensure there's content
-  if (!techList || techList.children.length === 0) return;
+    // ensure there's content
+    if (!techList || techList.children.length === 0) return;
 
-  // total width of scroll-content (includes both copies)
-  const totalWidth = techList.scrollWidth;
-  // half width corresponds to one full sequence (we duplicated)
-  const oneSequenceWidth = totalWidth / 2;
+    // total width of scroll-content (includes both copies)
+    const totalWidth = techList.scrollWidth;
+    // half width corresponds to one full sequence (we duplicated)
+    const oneSequenceWidth = totalWidth / 2;
 
-  // Set the CSS variable for transform distance (negative px)
-  techList.style.setProperty('--scroll-distance', `-${oneSequenceWidth}px`);
+    // Set the CSS variable for transform distance (negative px)
+    techList.style.setProperty('--scroll-distance', `-${oneSequenceWidth}px`);
 
-  // Choose a sensible speed in pixels per second (tunable)
-  // Higher pxPerSec -> faster perceived speed
-  const pxPerSecond = 140; // you can tune this (120-220 range)
-  let durationSeconds = Math.max(6, Math.round(oneSequenceWidth / pxPerSecond)); // clamp min 6s
+    // Choose a sensible speed in pixels per second (tunable)
+    // Higher pxPerSec -> faster perceived speed
+    const pxPerSecond = 140; // you can tune this (120-220 range)
+    let durationSeconds = Math.max(6, Math.round(oneSequenceWidth / pxPerSecond)); // clamp min 6s
 
-  // For very long sequences, clamp upper bound so it doesn't become too slow
-  if (durationSeconds > 25) durationSeconds = 25;
+    // For very long sequences, clamp upper bound so it doesn't become too slow
+    if (durationSeconds > 25) durationSeconds = 25;
 
-  // Set computed duration as CSS variable
-  techList.style.setProperty('--scroll-speed', `${durationSeconds}s`);
+    // Set computed duration as CSS variable
+    techList.style.setProperty('--scroll-speed', `${durationSeconds}s`);
 }
 
 // Debounced resize handler
 function onResizeDebounced() {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    adjustScrollAnimation();
-  }, 150);
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        adjustScrollAnimation();
+    }, 150);
 }
 
 // Pause/resume helpers for mobile touch
 function addTouchPauseSupport() {
-  // pause on touchstart, resume on touchend/cancel
-  techList.addEventListener('touchstart', () => {
-    techList.style.animationPlayState = 'paused';
-  }, {passive: true});
+    // pause on touchstart, resume on touchend/cancel
+    techList.addEventListener('touchstart', () => {
+        techList.style.animationPlayState = 'paused';
+    }, { passive: true });
 
-  techList.addEventListener('touchend', () => {
-    techList.style.animationPlayState = 'running';
-  }, {passive: true});
+    techList.addEventListener('touchend', () => {
+        techList.style.animationPlayState = 'running';
+    }, { passive: true });
 
-  techList.addEventListener('touchcancel', () => {
-    techList.style.animationPlayState = 'running';
-  }, {passive: true});
+    techList.addEventListener('touchcancel', () => {
+        techList.style.animationPlayState = 'running';
+    }, { passive: true });
 }
 
 // Initialize on DOM ready
 function initTechScroller() {
-  populateTechScroll();
-  // slight delay to ensure images (if any) contribute to scrollWidth
-  // If you have many remote images, you can wait for load; this is a general safe delay
-  setTimeout(() => {
-    adjustScrollAnimation();
-  }, 80);
+    populateTechScroll();
+    // slight delay to ensure images (if any) contribute to scrollWidth
+    // If you have many remote images, you can wait for load; this is a general safe delay
+    setTimeout(() => {
+        adjustScrollAnimation();
+    }, 80);
 
-  window.addEventListener('resize', onResizeDebounced);
-  addTouchPauseSupport();
+    window.addEventListener('resize', onResizeDebounced);
+    addTouchPauseSupport();
 }
 
 // run
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTechScroller);
+    document.addEventListener('DOMContentLoaded', initTechScroller);
 } else {
-  initTechScroller();
+    initTechScroller();
 }
 
 
@@ -409,12 +409,11 @@ const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('active');
-            // Uncomment below if you want animations to run only once
-            // revealObserver.unobserve(entry.target);
+
         }
     });
 }, {
-    threshold: 0.2   // section visible 20% triggers animation
+    threshold: 0.2
 });
 
 // observe every reveal element

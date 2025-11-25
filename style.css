@@ -18,7 +18,7 @@
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
-/* Brand text (AppDost + subtitle) default = white */
+/* Brand text (AppDost + subtitle)  */
 .brand span,
 .brand p {
     color: white;
@@ -165,7 +165,7 @@
     }
 }
 
-/* --- New: Styles for the "Why Choose AppDost" Pinboard Section --- */
+/* ---  Styles for the "Why Choose AppDost" Pinboard Section --- */
 .pinboard-container {
     /* Enable absolute positioning of lines relative to this section */
     position: relative;
@@ -266,7 +266,7 @@
     transition: all 0.3s ease-in-out;
 }
 
-/* 1. CEO Profile (Highest Highlight) */
+/* 1. CEO Profile  */
 .highlight-ceo {
     /* Strong Shadow: Soft glow effect using Primary Highlight on a light BG */
     box-shadow: 0 0 20px rgba(30, 183, 217, 0.7), 0 0 8px rgba(46, 223, 242, 0.4);
@@ -276,7 +276,7 @@
     /* Lightest Cyan for a sharp ring */
 }
 
-/* 2. Developer/Technical (Medium Highlight) */
+/* 2. Developer/Technical  */
 .highlight-dev {
     /* Medium Shadow: Muted shadow using Medium Blue */
     box-shadow: 0 0 15px rgba(2, 72, 115, 0.4);
@@ -286,7 +286,7 @@
     /* Primary Highlight for a clearer border */
 }
 
-/* 3. Others (HR/Intern - Very Low Highlight) */
+/* 3. Others  */
 .highlight-low {
     /* Very minimal shadow */
     box-shadow: 0 0 5px rgba(17, 24, 38, 0.1);
@@ -296,7 +296,7 @@
     /* Subtle gray border */
 }
 
-/* Icons (positioned on top of the border/ring) */
+/* Icons  */
 .icon-ceo,
 .icon-dev,
 .icon-low {
@@ -403,7 +403,7 @@
 
 
 
-/* --- NEW SIMPLIFIED RECOGNITION STYLES (Logo Strip Style) --- */
+/* ---  RECOGNITION STYLES  --- */
 .recognition-strip {
     padding: 1rem 0;
     background-color: #ffffff;
@@ -428,7 +428,7 @@
     /* No hover as requested */
 }
 
-/* Custom styles for the new footer (based on uploaded image) */
+/* Custom styles for the new footer  */
 .footer-heading {
     font-size: 1.25rem;
     /* text-xl */
@@ -590,60 +590,71 @@
 
 /* container */
 .scroll-container {
-  overflow: hidden;
-  width: 100%;
-  position: relative;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
 }
 
 /* main scrolling track */
 .scroll-content {
-  display: flex;
-  align-items: center;
-  gap: 28px;                 /* space between items */
-  white-space: nowrap;
-  will-change: transform;
-  /* animation uses CSS variables set from JS */
-  animation-name: infinite-scroll;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-duration: var(--scroll-speed, 15s);
-  animation-play-state: running;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    /* space between items */
+    white-space: nowrap;
+    will-change: transform;
+    /* animation uses CSS variables set from JS */
+    animation-name: infinite-scroll;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-duration: var(--scroll-speed, 15s);
+    animation-play-state: running;
 }
 
 /* keyframes use the computed --scroll-distance (negative pixel value) */
 @keyframes infinite-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(var(--scroll-distance, -100%)); }
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(var(--scroll-distance, -100%));
+    }
 }
 
 /* tech card style */
 .tech-card {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 10px;
-  flex-shrink: 0;            /* prevents shrinking on small screens */
-  user-select: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    flex-shrink: 0;
+    /* prevents shrinking on small screens */
+    user-select: none;
 }
 
 /* image inside card */
 .tech-card img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
 }
 
 /* pause on hover (desktop) */
 .scroll-content:hover {
-  animation-play-state: paused;
+    animation-play-state: paused;
 }
 
 /* Optional: slightly faster on small screens by default (JS will override with better calc) */
 @media (max-width: 768px) {
-  .scroll-content { animation-duration: var(--scroll-speed, 9s); gap: 20px; }
+    .scroll-content {
+        animation-duration: var(--scroll-speed, 9s);
+        gap: 20px;
+    }
 }
+
 /* Initial hidden state */
 .reveal {
     opacity: 0;
@@ -656,4 +667,3 @@
     opacity: 1;
     transform: translateY(0);
 }
-
